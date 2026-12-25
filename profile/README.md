@@ -13,35 +13,35 @@ Here are typed Go clients for APIs such as [Notion](https://github.com/go-api-li
 
 ## Start in a minute
 
+Every library is used the same way. Here `NAME` stands for the library, such as `notion` or `toggl`, and `GetThing` for one of its calls:
+
 ```shell
-go get github.com/go-api-libs/themoviedb/pkg/themoviedb
+go get github.com/go-api-libs/NAME/pkg/NAME
 ```
 
 ```go
-c, err := themoviedb.NewClient() // reads TMDB_API_TOKEN
+c, err := NAME.NewClient() // reads its credentials from the environment
 if err != nil {
 	panic(err)
 }
 
-movie, err := c.GetMovie(ctx, 550, nil)
+thing, err := c.GetThing(ctx, id)
 if err != nil {
 	panic(err)
 }
-
-fmt.Println(movie.Title)
 ```
 
 In your tests, the same client calls a fake that answers only what you give it:
 
 ```go
-type fake struct{ themoviedb.UnimplementedService }
+type fake struct{ NAME.UnimplementedService }
 
-func (fake) GetMovie(context.Context, themoviedb.MovieID, *themoviedb.GetMovieParams) (*themoviedb.MovieDetails, error) {
-	return &themoviedb.MovieDetails{MovieCommon: themoviedb.MovieCommon{Title: "Fight Club"}}, nil
+func (fake) GetThing(context.Context, NAME.ThingID) (*NAME.Thing, error) {
+	return &NAME.Thing{Name: "example"}, nil
 }
 
 func TestFavourite(t *testing.T) {
-	c := themoviedbtest.NewClient(t, fake{})
+	c := NAMEtest.NewClient(t, fake{})
 	// ...
 }
 ```
