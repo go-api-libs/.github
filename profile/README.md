@@ -46,7 +46,7 @@ func TestFavourite(t *testing.T) {
 }
 ```
 
-Each library's README shows how to authenticate and an example for each of its calls.
+Every call a library makes is a method of its client, and `NewClient`'s documentation names any variables it reads its credentials from.
 
 ## How they are made
 
