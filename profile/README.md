@@ -52,6 +52,13 @@ Every call a library makes is a method of its client, and `NewClient`'s document
 
 Real calls to the API are recorded with [cassette](https://github.com/MarkRosemaker/cassette). [openapi-enrich](https://github.com/MarkRosemaker/openapi-enrich) builds the OpenAPI specification up from them, [openapi-flatten](https://github.com/MarkRosemaker/openapi-flatten) and [openapi-compress](https://github.com/MarkRosemaker/openapi-compress) give every type a name and merge the duplicates, and [openapi-codegen](https://github.com/MarkRosemaker/openapi-codegen) generates the client, the fake and the tests. All of these tools are open source too.
 
+<table><tr>
+<td align="center" width="25%"><a href="https://github.com/MarkRosemaker/openapi-enrich"><img src="https://raw.githubusercontent.com/MarkRosemaker/openapi-enrich/main/openapi-enrich.jpg" width="160" alt="A gopher watching envelopes fly past through binoculars while sketching in a notebook"></a><br><b>1. Infer</b><br><a href="https://github.com/MarkRosemaker/openapi-enrich">openapi-enrich</a></td>
+<td align="center" width="25%"><a href="https://github.com/MarkRosemaker/openapi-flatten"><img src="https://raw.githubusercontent.com/MarkRosemaker/openapi-flatten/main/openapi-flatten.jpg" width="160" alt="A gopher flattening a stack of nested spec pages with a rolling pin, beside a tidy row of separate named cards"></a><br><b>2. Name</b><br><a href="https://github.com/MarkRosemaker/openapi-flatten">openapi-flatten</a></td>
+<td align="center" width="25%"><a href="https://github.com/MarkRosemaker/openapi-compress"><img src="https://raw.githubusercontent.com/MarkRosemaker/openapi-compress/main/openapi-compress.jpg" width="160" alt="A gopher pressing a tall stack of identical boxes down into a single box"></a><br><b>3. Deduplicate</b><br><a href="https://github.com/MarkRosemaker/openapi-compress">openapi-compress</a></td>
+<td align="center" width="25%"><a href="https://github.com/MarkRosemaker/openapi-codegen"><img src="https://raw.githubusercontent.com/MarkRosemaker/openapi-codegen/main/openapi-codegen.jpg" width="160" alt="A gopher cranking a machine that turns a rolled-up scroll into a stack of printed pages"></a><br><b>4. Generate</b><br><a href="https://github.com/MarkRosemaker/openapi-codegen">openapi-codegen</a></td>
+</tr></table>
+
 ## Common types
 
 The [types](https://github.com/go-api-libs/types) repository defines common data types like email addresses, with built-in marshalling, unmarshalling, and validation capabilities, so the libraries agree on them.
